@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON Compare Tool</title>
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="./styles/styles.css" />
+  </head>
+
+  <body>
+    <img
+      class="background"
+      src="./assets/images/json-background-2.svg"
+      alt=""
+    />
+    <div class="container">
+      <header>
+        <img class="logo" src="./assets/images/logo.svg" alt="" />
+        <!-- <h1>JSON Compare Tool</h1> -->
+        <h3>
+          You can either paste JSON into the text areas or upload .json files to
+          compare the objects.
+        </h3>
+      </header>
+
+      <div class="input-group">
+        <!-- Left JSON Input -->
+        <div class="input-section">
+          <label for="json1">JSON 1</label>
+          <!-- File upload input for JSON 1 -->
+          <div class="file-upload">
+            <label for="json1File"
+              ><img
+                class="upload-img"
+                src="./assets/images/upload icon.svg"
+                alt=""
+            /></label>
+            <p>UPLOAD FILE</p>
+            <input
+              type="file"
+              id="json1File"
+              accept=".json"
+              class="file-input"
+            />
+          </div>
+          <!-- uploaded file preview -->
+          <div class="file-uploaded">
+            <img src="./assets/images/left json upload.svg" alt="" />
+          </div>
+          
+          <div class="change-file">
+            <button class="remove-file" id="removeFile1Btn">Remove File</button>
+          </div>
+          <textarea
+            id="json1Textarea"
+            placeholder='Paste your first JSON object here, e.g.:
+              {
+                "name": "Adeluka Pelumi",
+                "age": 18,
+                "city": "Lagos"
+              }'
+          ></textarea>
+        </div>
+
+        <!-- Right JSON Input -->
+        <div class="input-section">
+          <label for="json2">JSON 2</label>
+          <!-- File upload input for JSON 2 -->
+          <div class="file-upload">
+            <label for="json2File"
+              ><img
+                class="upload-img"
+                src="./assets/images/upload icon.svg"
+                alt=""
+            /></label>
+            <p>UPLOAD FILE</p>
+            <input
+              type="file"
+              id="json2File"
+              accept=".json"
+              class="file-input"
+            />
+          </div>                  
+          <div class="file-uploaded">
+            <img src="./assets/images/right json upload.svg" alt="" />
+          </div>
+          <div class="change-file">
+            <button class="remove-file" id="removeFile2Btn">Remove File</button>
+          </div>
+          <textarea
+            id="json2Textarea"
+            placeholder='Paste your second JSON object here, e.g.:
+                {
+                  "name": "Adeluka Oluwambepelumi Emmanuel",
+                  "age": 18,
+                  "city": "Lagos"
+                }'
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <!-- Compare Button -->
+        <button id="compareBtn" class="compare-button">Compare JSON</button>
+      </div>
+      <!-- Compare Button -->
+
+      <!-- Result Display Area -->
+      <div id="results" class="results-section">
+        <p>Differences will appear here.</p>
+      </div>
+    </div>
+
+    <script src="./scripts/data.js"></script>
+  </body>
+</html>

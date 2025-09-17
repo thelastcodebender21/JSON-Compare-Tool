@@ -1,0 +1,239 @@
+@import "./variables.scss";
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+  width: 100vw;
+  font-family: monospace;
+
+  h1 {
+    text-align: center;
+    color: #333;
+    width: 100%;
+  }
+
+  h2 {
+    text-align: center;
+    width: 100%;
+  }
+
+  h3{
+    text-align: center;
+    width: 100%;
+    color: #333;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    @include flexType(column, start, start, 0px);
+  }
+}
+
+
+.container {
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+
+  header {
+    @include flexType(column, center, center, 0px);
+    margin: 20px 0;
+    margin-bottom: 30px;
+
+    img.logo {
+      width: 180px;
+      height: auto;
+    }
+  }
+
+  .input-group {
+    @include flexType(row, center, center, 0px);
+    width: 100%;
+
+    .input-section {
+      @include flexType(column, flex-start, center, 20px);
+      width: 50%;
+
+      .file-upload {
+        @include flexType(column, center, center, 0px);
+        label{
+          width: 50px;
+          height: 50px;
+        }
+        input {
+          display: none;
+        }
+        .upload-img:hover{
+          opacity: 50%;
+          cursor: pointer;
+        }
+      }
+
+      .file-uploaded{
+        display: none;
+      }
+
+      .remove-file{
+        display: none;
+        padding: 5px 10px;
+        font-size: 13px;
+        color: #ededed;
+        background-color: black;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      textarea {
+        width: 100%;
+        /* Make it take full width of its container */
+        max-width: 600px;
+        /* Limit its maximum width for better readability */
+        height: 200px;
+        /* Set a fixed height */
+        padding: 15px;
+        /* Padding inside the textarea */
+        font-size: 16px;
+        /* Font size of the text */
+        line-height: 1.5;
+        /* Line height for better readability */
+        color: #333;
+        /* Text color */
+        background-color: #fff;
+        /* Background color */
+        border: 1px solid #ccc;
+        /* Border around the textarea */
+        border-radius: 8px;
+        /* Rounded corners */
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        /* Subtle shadow */
+        resize: vertical;
+        /* Allow vertical resizing only (can be 'none', 'horizontal', 'vertical', 'both') */
+        outline: none;
+        /* Remove the default outline on focus */
+        -webkit-appearance: none;
+        /* For Webkit browsers, removes some default styling */
+        -moz-appearance: none;
+        /* For Mozilla browsers */
+        appearance: none;
+        /* Standard property for removing default styling */
+      }
+
+    }
+  }
+
+  .button-group {
+    @include flexType(row, center, center, 20px);
+    width: 100%;
+    margin-top: 20px;
+
+    .compare-button {
+      padding: 10px 20px;
+      font-size: 16px;
+      color: #ededed;
+      background-color: black;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+
+      &:hover {
+        background-color: #9c9898;
+      }
+    }
+  }
+
+  .results-section {
+    @include flexType(column, center, center, 20px);
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    
+    h2 {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      color: black;
+    }
+
+    ul.results-list {
+      list-style-type: none;
+      padding: 0;
+
+      li {
+        margin-bottom: 10px;
+        padding: 10px;
+        border-radius: 5px;
+
+        &.diff-added {
+          background-color: #d4edda; /* Light green for additions */
+          color: #155724; /* Dark green text */
+        }
+
+        &.diff-removed {
+          background-color: #f8d7da; /* Light red for removals */
+          color: #721c24; /* Dark red text */
+        }
+
+        &.diff-changed {
+          background-color: #b3adad; /* Light yellow for changes */
+          color: #161515; /* Dark yellow text */
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  body{
+    h3{
+      text-align: center;
+    }
+    .background {
+      display: none;
+    }
+  }
+  .container {
+    .input-group {
+      @include flexType(column, center, center, 0px);
+      width: 100%;
+
+      .input-section {
+        width: 90%;
+        margin-bottom: 40px;
+      }
+    }
+
+    .button-group {
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+
+      .compare-button {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  }
+}
